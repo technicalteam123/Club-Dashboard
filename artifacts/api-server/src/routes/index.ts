@@ -13,6 +13,7 @@ import adminRouter, { createSupportTicket } from "./admin.js";
 
 const router: IRouter = Router();
 
+// All routes now prefixed with /api
 router.use("/api/healthz", healthRouter);
 router.use("/api/auth", authRouter);
 router.use("/api/dashboard", dashboardRouter);
@@ -25,7 +26,7 @@ router.use("/api/community", communityRouter);
 router.use("/api/messages", messagesRouter);
 router.use("/api/webinars", webinarsRouter);
 router.use("/api/finance", financeRouter);
-router.use("/api/admin", adminRouter);
+router.use("/api/admin", adminRouter); // Admin routes protected by wixAuth inside admin.ts
 router.post("/api/support/tickets", createSupportTicket);
 
 export default router;
