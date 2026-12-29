@@ -1,14 +1,9 @@
 import { Router } from "express";
-import { loanOffers, sessions, sipPlans, users } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { loanOffers, sipPlans } from "../store/index.js";
 import type { SipPlan } from "../types.js";
 
 const router = Router();
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
 
 function calcEstimatedDate(monthly: number, goal: number, saved: number): string {
   const remaining = goal - saved;

@@ -1,14 +1,9 @@
 import { Router } from "express";
-import { appointments, counters, doctors, reports, sessions, users } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { appointments, counters, doctors, reports, users } from "../store/index.js";
 import type { Doctor, PatientSummary } from "../types.js";
 
 const router = Router();
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
 
 // GET /api/doctors/recommended
 router.get("/recommended", (req, res) => {

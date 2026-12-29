@@ -1,14 +1,9 @@
 import { Router } from "express";
-import { comments, communityPosts, counters, sessions, users } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { comments, communityPosts, counters } from "../store/index.js";
 import type { Comment, CommunityPost } from "../types.js";
 
 const router = Router();
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
 
 // GET /api/community/posts/trending
 router.get("/posts/trending", (_req, res) => {

@@ -20,6 +20,7 @@ export default function Login() {
   const [, setLocation] = useLocation();
 
   const handleRoleChange = (newRole: string) => {
+    loginMutation.reset();
     setRole(newRole);
     if (newRole === 'user') setEmail('user@efffclub.com');
     if (newRole === 'doctor') setEmail('doctor@efffclub.com');
@@ -104,6 +105,14 @@ export default function Login() {
                 />
               </div>
               
+              {loginMutation.isError && (
+                <p role="alert" className="text-sm text-destructive">
+                  {loginMutation.error.status === 401
+                    ? 'Invalid email or password.'
+                    : 'Sign-in is temporarily unavailable. Please try again.'}
+                </p>
+              )}
+
               <div className="pt-2">
                 <Button 
                   type="submit" 

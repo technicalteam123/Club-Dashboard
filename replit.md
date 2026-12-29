@@ -10,6 +10,14 @@ A premium role-based members portal for EFFF Club — a women-focused egg freezi
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas
 
+## Deploy on Vercel
+
+Set the Vercel project's Root Directory to `artifacts/efff-dashboard` and enable **Include source files outside of the Root Directory** so Vercel can resolve the workspace packages. The dashboard's `vercel.json` configures the Vite build, the SPA fallback, and the Express function for `/api/*`.
+
+Set a unique `SESSION_SECRET` in the Vercel environment before deploying. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and store the result in Vercel's environment settings. Signed demo sessions last eight hours and can be read by any function instance. Signing out clears the browser's session. Demo data is still held in memory.
+
+For local development, the API defaults to port 8080 and Vite defaults to port 5173. If you set `API_URL`, use the API origin, for example `http://127.0.0.1:8080`.
+
 ## Demo Login Credentials
 
 | Role   | Email                  | Password    | Details                              |

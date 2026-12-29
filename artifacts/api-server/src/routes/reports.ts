@@ -1,14 +1,9 @@
 import { Router } from "express";
-import { counters, reports, sessions, users } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { counters, reports } from "../store/index.js";
 import type { Report } from "../types.js";
 
 const router = Router();
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
 
 // GET /api/reports
 router.get("/", (req, res) => {

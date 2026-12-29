@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { counters, sessions, users, webinars } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { counters, webinars } from "../store/index.js";
 import type { Webinar } from "../types.js";
 
 const router = Router();
@@ -10,12 +11,6 @@ const MEMBERSHIP_DISCOUNTS: Record<string, number> = {
   platinum: 50,
   femmeelite: 60,
 };
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
 
 // GET /api/webinars/upcoming
 router.get("/upcoming", (req, res) => {

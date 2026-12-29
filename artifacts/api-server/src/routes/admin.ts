@@ -1,14 +1,22 @@
 import { Router } from "express";
-import { appointments, counters, doctors, sessions, supportTickets, users, webinars } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { appointments, counters, doctors, supportTickets, users, webinars } from "../store/index.js";
 import type { SupportTicket } from "../types.js";
 
 const router = Router();
 
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
-}
+router.use((req, res, next) => {
+  const user = getUserFromReq(req);
+  if (!user) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+  if (user.role !== "admin") {
+    res.status(403).json({ error: "Admin access required" });
+    return;
+  }
+  next();
+});
 
 function safeUser(u: (typeof users)[0]) {
   const { password: _, ...rest } = u;

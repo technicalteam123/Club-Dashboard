@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { appointments, notifications, reports, sessions, users, webinars } from "../store/index.js";
+import { getUserFromReq } from "../lib/sessions.js";
+import { appointments, notifications, reports, users, webinars } from "../store/index.js";
 
 const router = Router();
 
@@ -23,12 +24,6 @@ const JOURNEY_STAGES = [
 function safeUser(u: (typeof users)[0]) {
   const { password: _, ...rest } = u;
   return rest;
-}
-
-function getUserFromReq(req: any) {
-  const token = (req.headers.authorization ?? "").replace("Bearer ", "");
-  const userId = sessions.get(token);
-  return userId ? users.find((u) => u.id === userId) : undefined;
 }
 
 // GET /api/dashboard/summary
