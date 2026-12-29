@@ -3,15 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": {
-    "./app": "./src/app.ts"
-  },
   "engines": {
     "node": "20.x"
   },
   "scripts": {
     "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
     "build": "pnpm --filter @workspace/api-zod run build && node ./build.mjs",
+    "build:function": "pnpm --filter @workspace/api-zod run build && tsc -p tsconfig.json --outDir dist/function --tsBuildInfoFile dist/function/tsconfig.tsbuildinfo",
     "start": "tsx ./src/server.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
